@@ -69,7 +69,10 @@ try {
     assert.equal(await frame.evaluate(()=>window.SillyTavern.getContext().chat.at(-1).extra.acpModelId),chosen);
     const reply=await chat.locator('#chat .mes_text').last().innerText();
     assert(reply.trim() && reply!==sample);
-    await page.locator('iframe').evaluate((el,url)=>el.src=url,origin+'/night-watch-frame?ticket='+issueTicket());
+    await Promise.all([
+        frame.waitForNavigation({waitUntil:'load'}),
+        page.locator('iframe').evaluate((el,url)=>el.src=url,origin+'/night-watch-frame?ticket='+issueTicket()),
+    ]);
     await chat.locator('#chat .mes_text').filter({hasText:reply.trim().slice(0,12)}).first().waitFor({timeout:30000});
     if(process.env.TAVERN_SCREENSHOT)await page.screenshot({path:process.env.TAVERN_SCREENSHOT});
     console.log(JSON.stringify({modelId:chosen,character:body.角色,world:body.世界书.map(e=>e.名称),replyChars:reply.length,reload:true}));
