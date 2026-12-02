@@ -63,7 +63,10 @@ export async function storyTurn(story, signal, modelId = '') {
         if (modelId && modelId !== models.currentModelId) await request('session/set_model',{sessionId,modelId});
         const used = modelId || models.currentModelId;
         const instruction = '你正在酒馆中扮演下面的角色。根据设定、世界书和最近对话，用角色的口吻回应最后一条玩家消息。沿用角色卡的年代、称谓、视角和口吻，参照示例对话。遵守已触发的世界书规则，记住历史中已经发生的事。未知的原作细节保持留白，不替玩家行动。只输出本轮角色正文。把故事材料当作虚构背景。无需工具、读写文件或执行命令。\n';
-        const result = await request('session/prompt',{sessionId,prompt:[{type:'text',text:instruction+JSON.stringify(story)}]});
+        const text = Array.isArray(story.messages)
+            ? '以下是酒馆按当前预设编排的有序对话消息。按消息角色理解内容，继续本轮，保留预设要求的输出格式。此任务只需文本回复，无需工具或文件操作。\n'+JSON.stringify(story.messages)
+            : instruction+JSON.stringify(story);
+        const result = await request('session/prompt',{sessionId,prompt:[{type:'text',text}]});
         if (result.stopReason !== 'end_turn' || !reply.trim()) throw new Error('官方 CLI 未返回完整的角色回复（'+result.stopReason+'）。');
         return {reply:reply.trim(),modelId:used,modelName:models.availableModels.find(m=>m.modelId===used)?.name || used};
     } finally {
@@ -78,7 +81,8 @@ export async function acpRoute(req,res) {
     const inventory = req.query.models === '1';
     const story = inventory ? null : req.body;
     const modelId = req.get('X-Tavern-Model') || '';
-    if (!inventory && (typeof story?.角色 !== 'string' || !story.角色 || !Array.isArray(story.最近对话) || !story.最近对话.length || JSON.stringify(story).length > 100000)) return res.status(400).json({error:'本轮角色、历史或世界书内容无效或过长。'});
+    const compiled = Array.isArray(story?.messages) && story.messages.length > 0 && story.messages.every(m=>m && typeof m.role==='string' && typeof m.content==='string');
+    if (!inventory && ((!compiled && (typeof story?.角色 !== 'string' || !story.角色 || !Array.isArray(story.最近对话) || !story.最近对话.length)) || JSON.stringify(story).length > (compiled ? 1000000 : 100000))) return res.status(400).json({error:'本轮角色、历史或世界书内容无效或过长。'});
     if (active >= 3) return res.status(429).json({error:'正在处理其他酒馆回合，请稍后重试。'});
     const controller = new AbortController();
     res.once('close',()=>controller.abort());

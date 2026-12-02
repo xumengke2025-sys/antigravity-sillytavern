@@ -34,7 +34,7 @@ if (spawnSync('git',['rev-parse','--verify','HEAD'],{cwd:upstream,stdio:'ignore'
     git(['checkout','--detach',commit]);
 }
 if (git(['rev-parse','HEAD']) !== commit) throw Error('上游版本与本插件不匹配。');
-for (const patchName of ['embed.patch','acp.patch']) {
+for (const patchName of ['embed.patch','acp.patch','acp-preset.patch']) {
     const patch = path.join(overlay,patchName);
     if (spawnSync('git',['apply','--reverse','--check',patch],{cwd:upstream,stdio:'ignore'}).status !== 0) {
         git(['apply','--check',patch]);

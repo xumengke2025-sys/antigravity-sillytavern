@@ -95,7 +95,29 @@ async function send() {
     const turnModel=localStorage.getItem('night-watch-model')||'';
     busy = true;refresh();status.textContent='等待反重力回复…';
     try {
-        const {sendMessageAsUser}=await import('/script.js');
+        const {sendMessageAsUser,Generate}=await import('/script.js');
+        if(ctx.mainApi==='openai'){
+            let result, last;
+            const presetName=ctx.chatCompletionSettings.preset_settings_openai;
+            await Generate('normal',{acpTransport:async(messages,signal)=>{
+                if(!current())throw Error('会话已切换，本轮已中止。');
+                last=ctx.chat.at(-1);
+                if(!Array.isArray(messages)||!messages.length)throw Error('酒馆没有生成本轮预设消息。');
+                const response=await fetch('/api/night-watch/story-turn',{method:'POST',signal,
+                    headers:{...ctx.getRequestHeaders(),'X-Tavern-Model':turnModel},body:JSON.stringify({messages})});
+                result=await response.json();
+                if(!response.ok)throw Error(result.error||'ACP 请求失败。');
+                if(!current()||context().chat.at(-1)!==last)throw Error('聊天记录已改变，本轮回复已取消。');
+                return {choices:[{message:{role:'assistant',content:result.reply}}]};
+            }});
+            const message=current() && context().chat.at(-1);
+            if(result?.reply && message && message!==last && !message.is_user){
+                Object.assign(message.extra,{api:'antigravity-acp',model:result.modelName,acpModelId:result.modelId,acpPreset:presetName});
+                await ctx.saveChat();
+            }
+            status.textContent='';
+            return;
+        }
         const wi=await import('/scripts/world-info.js');
         if (draft) {
             input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));
