@@ -25,9 +25,10 @@ async function download(url){
     if(!res.ok)throw Error('HTTP '+res.status);
     return Buffer.from(await res.arrayBuffer());
 }
-async function install(item,card){
-    const name=card?item.name:'Chub · '+item.name;
-    const folder=path.join(user,card?'characters':'sysprompt');
+async function install(item,folderName){
+    const card=folderName==='characters';
+    const name=folderName==='sysprompt'?'Chub · '+item.name:item.name;
+    const folder=path.join(user,folderName);
     await fs.mkdir(folder,{recursive:true});
     const dest=path.join(folder,name+(card?'.png':'.json'));
     try {await fs.access(dest);return;}catch(e){if(e.code!=='ENOENT')throw e;}
@@ -36,6 +37,10 @@ async function install(item,card){
         bytes=await download('https://avatars.charhub.io/avatars/'+item.source+'/chara_card_v2.png');
         const data=JSON.parse(read(bytes)).data;
         if(data?.name!==name || !(data.description || data.first_mes))throw Error('原卡校验失败');
+    }else if(folderName==='worlds'){
+        bytes=await download('https://api.chub.ai/api/v4/projects/'+item.id+'/repository/files/raw%252Fsillytavern_raw.json/raw');
+        const entries=JSON.parse(bytes).entries;
+        if(!entries || Array.isArray(entries) || !Object.values(entries).some(e=>typeof e?.content==='string' && e.content.trim()))throw Error('世界书缺少有效条目');
     }else{
         const raw=await download('https://api.chub.ai/api/'+item.source+'?full=true');
         const config=JSON.parse(raw).node?.definition?.definition?.config;
@@ -51,11 +56,11 @@ async function install(item,card){
     }finally{await fs.rm(tmp,{force:true});}
     console.log('已安装 '+name);
 }
-const jobs=[...catalog.characters.map(x=>[x,true]),...catalog.presets.map(x=>[x,false])];
+const jobs=[...catalog.characters.map(x=>[x,'characters']),...catalog.lorebooks.map(x=>[x,'worlds']),...catalog.presets.map(x=>[x,'sysprompt'])];
 let failures=0;
 for(let offset=0;offset<jobs.length;offset+=4){
-    await Promise.all(jobs.slice(offset,offset+4).map(async ([item,card])=>{
-        try{await install(item,card);}catch(error){failures++;console.error(item.name+'：'+error.message);}
+    await Promise.all(jobs.slice(offset,offset+4).map(async ([item,folderName])=>{
+        try{await install(item,folderName);}catch(error){failures++;console.error(item.name+'：'+error.message);}
     }));
 }
 if(failures){console.error('有资料未能下载，可再次运行 npm.cmd run community。');process.exitCode=1;}

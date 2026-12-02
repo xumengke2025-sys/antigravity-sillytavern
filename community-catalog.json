@@ -4,44 +4,52 @@
   "metric": "starCount",
   "characters": [
     {
-      "name": "无职转生RPG + 世界书",
-      "source": "AlRe/mushoku-tensei-rpg-lorebook-b6e8e6bcefba",
-      "stars": 2877
+      "name": "Agnes Digital",
+      "source": "80800/agnes-digital-475884be53ba",
+      "published": "2026-11-29T01:15:13Z",
+      "stars": 0
     },
     {
-      "name": "异世界大冒险",
-      "source": "naughty_ease_762/yi-shi-jie-da-mou-xian-c9388606b542",
-      "stars": 357
+      "name": "Meisho Doto",
+      "source": "80800/meisho-doto-fb44a434158b",
+      "published": "2026-11-29T00:33:52Z",
+      "stars": 0
     },
     {
-      "name": "满穗",
-      "source": "naughty_ease_762/man-sui-15dc9e0e9137",
-      "stars": 239
+      "name": "璃",
+      "source": "wlrs/li-e78e2e0107c8",
+      "published": "2026-11-25T08:33:06Z",
+      "stars": 2
     },
     {
-      "name": "托尼托尼·乔巴",
-      "source": "mirajane/tuo-ni-tuo-ni-qiao-ba-ab4caa8c",
-      "stars": 180
+      "name": "Dream Journey",
+      "source": "80800/dream-journey-e32fddca53e4",
+      "published": "2026-11-22T20:40:50Z",
+      "stars": 0
     },
     {
-      "name": "中国式家长v2",
-      "source": "possible_yellow_2130/zhong-guo-shi-jia-chang-v2-ce5d39f33a9c",
-      "stars": 169
+      "name": "应观茝",
+      "source": "judicious_mention_10617/ying-guan-chai-26a7d1f6fa48",
+      "published": "2026-11-21T18:34:05Z",
+      "stars": 0
     },
     {
-      "name": "哥伦比娜",
-      "source": "unwritten_floor_36003/ge-lun-bi-nuo-fa8c3b2fa158",
-      "stars": 142
+      "name": "雷耀扬",
+      "source": "far_off_promise_68611/lei-yao-yang-5d51f483fbea",
+      "published": "2026-11-14T15:20:28Z",
+      "stars": 0
     },
     {
-      "name": "丰川祥子",
-      "source": "DSRT/togawa-sakiko-feng-chuan-xiang-zi-b9b4d5c4b02b",
-      "stars": 135
+      "name": "荒岛求生",
+      "source": "sunkyTowne/huang-dao-qiu-sheng-8d5ff61ccbba",
+      "published": "2026-11-12T08:18:52Z",
+      "stars": 0
     },
     {
-      "name": "黍",
-      "source": "czf1110/shu-dfc76869d478",
-      "stars": 130
+      "name": "林慕",
+      "source": "Leesnowno/lin-mu-bbdd081b9ce8",
+      "published": "2026-11-06T16:00:50Z",
+      "stars": 5
     }
   ],
   "presets": [
@@ -108,6 +116,36 @@
       "name": "Gemini JB",
       "source": "presets/sillykiro/gemini-jb-dumped-the-jb-spicy-prompts-77e13f71e3e1",
       "stars": 684
+    }
+  ],
+  "lorebooks": [
+    {
+      "name": "11",
+      "source": "lorebooks/yangtian/11-f79c42091309",
+      "published": "2026-11-18T03:29:25Z",
+      "stars": 0,
+      "id": 8197522
+    },
+    {
+      "name": "黄灾",
+      "source": "lorebooks/attached_sound_83245/huang-zai-60d2d3e5858a",
+      "published": "2026-09-17T01:16:30Z",
+      "stars": 4,
+      "id": 7816053
+    },
+    {
+      "name": "异瞳进化",
+      "source": "lorebooks/suspicious_assumption_44517/yi-tong-jin-hua-177ddaa7e3d2",
+      "published": "2026-09-14T14:27:51Z",
+      "stars": 14,
+      "id": 7801019
+    },
+    {
+      "name": "碧蓝航线",
+      "source": "lorebooks/LTS114/bi-lan-hang-xian-ff842f34e025",
+      "published": "2026-08-28T08:23:55Z",
+      "stars": 0,
+      "id": 7689422
     }
   ]
 }

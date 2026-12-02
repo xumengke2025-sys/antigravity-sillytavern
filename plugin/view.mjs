@@ -1,5 +1,6 @@
 import communityCatalog from '../community-catalog.json';
-const popularity=new Map(communityCatalog.characters.map(c=>[c.name+'.png',c.stars]));
+const cardDates=new Map(communityCatalog.characters.map(c=>[c.name+'.png',Date.parse(c.published)]));
+const bookDates=new Map(communityCatalog.lorebooks.map(w=>[w.name,Date.parse(w.published)]));
 import {App} from '@modelcontextprotocol/ext-apps';
 const app=new App({name:'sillytavern-local',version:'1.2.0'},{});
 const $=id=>document.getElementById(id);
@@ -18,7 +19,7 @@ async function call(name,args={}) {
 }
 function drawCards(){
     const items=catalog.characters.filter(c=>c.name.toLowerCase().includes($('search').value.toLowerCase()));
-    items.sort((a,b)=>(popularity.get(b.id)||0)-(popularity.get(a.id)||0));
+    items.sort((a,b)=>(cardDates.get(b.id)||0)-(cardDates.get(a.id)||0));
     $('cards').replaceChildren(...items.map(c=>{
         const b=document.createElement('button');b.textContent=c.name;b.className=c.id===selected?'active':'';
         b.onclick=handle(async()=>{await selectCard(c.id);remember();});return b;
@@ -54,7 +55,7 @@ async function selectCard(id,worldOverride){
     if(card?.portrait){$('portrait').src=card.portrait;$('portrait').hidden=false;}
     const options=[new Option('不附加世界书','')];
     if(card?.lore?.length)options.push(new Option('角色卡内嵌世界书',':embedded:'));
-    options.push(...catalog.worlds.map(w=>new Option(w.name,w.id)));$('worlds').replaceChildren(...options);
+    options.push(...catalog.worlds.slice().sort((a,b)=>(bookDates.get(b.id)||0)-(bookDates.get(a.id)||0)).map(w=>new Option(w.name,w.id)));$('worlds').replaceChildren(...options);
     $('worlds').value=worldOverride??(card?.lore?.length?':embedded:':card?.world||'');
     await loadWorld($('worlds').value);preview();
 }
