@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+const folder=path.dirname(fileURLToPath(import.meta.url));
+const bundle=await build({absWorkingDir:folder,entryPoints:['view.mjs'],bundle:true,write:false,minify:true,format:'esm',target:'es2022'});
+const script=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const cover=await fs.readFile(new URL('../SillyTavern/default/content/backgrounds/tavern day.jpg',import.meta.url));
+const css=await fs.readFile(new URL('./folio.css',import.meta.url),'utf8');
+const template=await fs.readFile(new URL('./view.html',import.meta.url),'utf8');
+const html=template.replace('FOLIO_CSS',()=>css).replaceAll('COVER_IMAGE',()=>'data:image/jpeg;base64,'+cover.toString('base64')).replace('<script>APP_SCRIPT</script>',()=>'<script type="module">'+script+'</script>');
+await fs.writeFile(new URL('./panel.html',import.meta.url),html);

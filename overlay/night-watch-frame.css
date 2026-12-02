@@ -1,0 +1,12 @@
+/* The host sidebar can leave less space for a drawer than its editor needs. */
+@media (min-width: 1001px) and (max-width: 1500px) {
+    body:not(.movingUI) :is(#left-nav-panel, #right-nav-panel):not(.maximized) {
+        width: max(320px, calc((100dvw - var(--sheldWidth) - 2px) / 2));
+        top: var(--topBarBlockSize);
+    }
+
+    body:not(.movingUI) #right-nav-panel:not(.maximized) {
+        left: auto;
+        right: 0;
+    }
+}

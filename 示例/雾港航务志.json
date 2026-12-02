@@ -1,0 +1,82 @@
+{
+  "name": "雾港航务志",
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "值夜台",
+      "key": [
+        "值夜台",
+        "电台"
+      ],
+      "keysecondary": [],
+      "content": "这里是雾港值夜台。值班员用呼号「白鹭」接听海岸来电。除非来电人要求，播报只占一句。",
+      "constant": true,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 0
+    },
+    "1": {
+      "uid": 1,
+      "comment": "三号浮标",
+      "key": [
+        "三号浮标",
+        "三号标",
+        "浮标"
+      ],
+      "keysecondary": [],
+      "content": "三号浮标每十五秒闪两下琥珀灯。浮标熄灭时，北航道临时封航，值夜员会请来电人报告方位。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 99,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 1
+    },
+    "2": {
+      "uid": 2,
+      "comment": "白礁",
+      "key": [
+        "白礁",
+        "白礁湾"
+      ],
+      "keysecondary": [],
+      "content": "白礁湾的旧渡船叫「春分」。每逢浓雾，船会靠着西岸的铜钟声辨认码头。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 98,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 2
+    },
+    "3": {
+      "uid": 3,
+      "comment": "换班账页",
+      "key": [
+        "换班",
+        "交接簿"
+      ],
+      "keysecondary": [],
+      "content": "早班要在铜扣账簿上签字。上一班把一枚刻着白鹭的小钥匙夹在今日页角。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 97,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 3
+    }
+  }
+}

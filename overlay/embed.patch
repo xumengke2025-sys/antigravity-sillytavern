@@ -1,0 +1,28 @@
+diff --git a/src/server-main.js b/src/server-main.js
+index bcf5bed..e3e1657 100644
+--- a/src/server-main.js
++++ b/src/server-main.js
+@@ -9,6 +9,7 @@ import http from 'node:http';
+ import https from 'node:https';
+ 
+ import cors from 'cors';
++import {frameCookies,mountFrame} from '../../plugin/embed-route.mjs';
+ import { csrfSync } from 'csrf-sync';
+ import express from 'express';
+ import compression from 'compression';
+@@ -153,6 +154,7 @@ if (cliArgs.listen) {
+     app.use(accessLoggerMiddleware());
+ }
+ 
++app.use(frameCookies);
+ app.use(cookieSession({
+     name: getCookieSessionName(),
+     sameSite: 'lax',
+@@ -210,6 +212,7 @@ if (!cliArgs.disableCsrf) {
+ }
+ 
+ // Static files
++app.get('/night-watch-frame', mountFrame);
+ // Host index page
+ app.get('/', cacheBuster.middleware, (request, response) => {
+     if (shouldRedirectToLogin(request)) {

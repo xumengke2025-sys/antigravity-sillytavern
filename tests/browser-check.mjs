@@ -1,0 +1,83 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import {root,origin} from '../plugin/service.mjs';
+const require=createRequire(new URL('../plugin/package.json',import.meta.url));
+const {chromium}=require(process.env.TAVERN_PLAYWRIGHT);
+const {Client}=require('@modelcontextprotocol/sdk/client/index.js'),{StdioClientTransport}=require('@modelcontextprotocol/sdk/client/stdio.js');
+const client=new Client({name:'tavern-ui-test',version:'1.0.0'});
+await client.connect(new StdioClientTransport({command:process.execPath,args:[path.join(root,'plugin','server.mjs')]}));
+const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const out=path.join(root,'预览');await fs.mkdir(out,{recursive:true});const passed=[];
+try{
+    const c=await browser.newContext({locale:'zh-CN',viewport:{width:1240,height:780},reducedMotion:'reduce'});const p=await c.newPage();
+    const view=(await client.readResource({uri:'ui://sillytavern-local/library.html'})).contents[0].text;
+    await p.exposeFunction('callTool',async args=>client.callTool(args));
+    await p.route(origin+'/tavern-preview-host',route=>route.fulfill({body:'<!doctype html><html><style>*{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style><body></body></html>',contentType:'text/html'}));
+    await p.goto(origin+'/tavern-preview-host');
+    const mountPanel=({view,fullPage})=>{
+        const iframe=document.createElement('iframe');iframe.name='panel';
+        window.addEventListener('message',async e=>{
+            const m=e.data;if(e.source!==iframe.contentWindow||!m||m.jsonrpc!=='2.0'||m.id==null)return;
+            try{let result={};
+                if(m.method==='ui/initialize')result={protocolVersion:m.params.protocolVersion,hostInfo:{name:'Local QA',version:'1.0'},hostCapabilities:{serverTools:{},openLinks:{},...(fullPage?{}:{message:{},updateModelContext:{}})},hostContext:{theme:'dark',displayMode:fullPage?'fullscreen':'inline'}};
+                else if(m.method==='tools/call')result=await window.callTool(m.params);
+                else if(m.method==='ui/message'){window.handoff=m.params;result={};}
+                e.source.postMessage({jsonrpc:'2.0',id:m.id,result},'*');
+            }catch(err){e.source.postMessage({jsonrpc:'2.0',id:m.id,error:{code:-32000,message:err.message}},'*');}
+        });
+        iframe.srcdoc=view;document.body.replaceChildren(iframe);
+    };
+    await p.evaluate(mountPanel,{view,fullPage:false});
+    const panel=p.frameLocator('iframe[name=panel]'),game=panel.frameLocator('#chatFrame');
+    await game.locator('#chat .mes_text').filter({hasText:'三号浮标'}).first().waitFor({timeout:40000});
+    assert(await game.locator('#top-settings-holder').isVisible());assert(await game.locator('#send_textarea').isVisible());
+    const gameFrame=p.frames().find(f=>f.url().includes('/night-watch-frame'));
+    const nativeChecks=await gameFrame.evaluate(async()=>{
+        const ctx=window.SillyTavern.getContext();
+        const upper=await ctx.executeSlashCommandsWithOptions('/pass harbor | /upper');
+        const quickReplies=await ctx.executeSlashCommandsWithOptions('/qr-list Default');
+        const {runRegexScript}=await import('/scripts/extensions/regex/engine.js');
+        const replaced=runRegexScript({findRegex:'/浮标/g',replaceString:'航标',substituteRegex:0,trimStrings:[]},'三号浮标');
+        const response=await fetch('/api/settings/get',{method:'POST',headers:ctx.getRequestHeaders(),body:'{}'});
+        const config=await response.json();
+        const index=config.openai_setting_names.indexOf('Default');
+        const preset=JSON.parse(config.openai_settings[index]);
+        return {pipe:upper.pipe,replies:JSON.parse(quickReplies.pipe),replaced,prompts:preset.prompts.length};
+    });
+    assert.equal(nativeChecks.pipe,'HARBOR');assert(nativeChecks.replies.length>0);
+    assert.equal(nativeChecks.replaced,'三号航标');assert(nativeChecks.prompts>0);
+    passed.push('Upstream completion preset loaded, STscript pipeline, default Quick Replies and Regex engine');
+    const scan=await gameFrame.evaluate(async()=>{const wi=await import('/scripts/world-info.js');const x=await wi.checkWorldInfo(['我到了三号浮标'],8192,true);const y=await wi.checkWorldInfo(['一片静谧'],8192,true);return {hit:[...x.allActivatedEntries].map(e=>e.comment),miss:[...y.allActivatedEntries].map(e=>e.comment),theme:window.SillyTavern.getContext().powerUserSettings?.theme};});
+    assert(scan.hit.includes('三号浮标'));assert(!scan.miss.includes('三号浮标'));passed.push('Original toolbar, selected character, composer, upstream lore hit and miss');
+    await panel.locator('#frameHint').waitFor({state:'hidden'});
+    const drawer=game.locator('#right-nav-panel');
+    await game.locator('#rightNavDrawerIcon').click();
+    await drawer.locator(':visible').first().waitFor();
+    const drawerBounds=await drawer.boundingBox();
+    const toolbarBounds=await game.locator('#top-settings-holder').boundingBox();
+    assert(drawerBounds.width>=319 && drawerBounds.x+drawerBounds.width<=1241);
+    assert(drawerBounds.y>=toolbarBounds.y+toolbarBounds.height-2);
+    await drawer.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
+    await p.screenshot({path:path.join(out,'原版角色面板.png')});
+    await game.locator('#rightNavDrawerIcon').click();
+    passed.push('Embedded character drawer remains readable and leaves the original toolbar reachable');
+    await panel.locator('#handoffTab').click();await panel.locator('#transfer[open]').waitFor({timeout:10000});
+    const snapshot=JSON.parse(await panel.locator('#transferText').textContent());assert(snapshot.角色.includes('雾港'));assert(snapshot.最近对话.length);assert(snapshot.世界书.some(e=>e.名称==='三号浮标'));
+    await panel.locator('#confirmTransfer').click();assert((await p.evaluate(()=>window.handoff.content[0].text)).includes('雾港'));passed.push('Reviewed scene handoff via the host message protocol (test host)');
+    await panel.locator('#shelfTab').click();await panel.locator('#matcher summary').click();await panel.locator('#scene').fill('西岸白礁湾');await panel.locator('#match').click();await panel.locator('#status').filter({hasText:'命中 2'}).waitFor();
+    const selected=await panel.locator('#entries label').evaluateAll(es=>es.filter(l=>l.querySelector('input').checked).map(l=>l.textContent));
+    assert.deepEqual(selected,['值夜台','白礁']);await panel.locator('#matcher summary').click();await p.screenshot({path:path.join(out,'角色与世界书.png')});
+    await panel.locator('#playCard').click();assert(await game.locator('#send_textarea').isVisible());passed.push('Native drawer, keyword selection and real chat navigation');
+    await gameFrame.evaluate(()=>location.reload());await game.locator('#chat .mes_text').filter({hasText:'三号浮标'}).first().waitFor({timeout:30000});passed.push('Embedded reload and persisted opening');
+    await p.setViewportSize({width:435,height:780});await game.locator('#send_textarea').waitFor();assert(await game.locator('#send_textarea').isVisible());assert(await panel.locator('#chatTab').isVisible());passed.push('Narrow pane, original composer visible');
+    await p.setViewportSize({width:1240,height:780});
+    await p.evaluate(mountPanel,{view,fullPage:true});
+    await game.locator('#chat .mes_text').filter({hasText:'三号浮标'}).first().waitFor();
+    await panel.locator('#frameHint').waitFor({state:'hidden'});
+    assert(await panel.locator('#handoffTab').isHidden());
+    await p.screenshot({path:path.join(out,'酒馆聊天.png')});
+    passed.push('Full page opens directly on the original chat with conversation-only controls hidden');
+    console.log(JSON.stringify({passed,worldInfo:scan},null,2));
+}finally{await browser.close();await client.close();}

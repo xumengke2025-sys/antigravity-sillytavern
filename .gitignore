@@ -1,0 +1,10 @@
+/SillyTavern/
+/state/
+/runtime/
+/work/
+node_modules/
+/plugin/panel.html
+/plugin/mcp_config.json
+.env
+.env.*
+*.log

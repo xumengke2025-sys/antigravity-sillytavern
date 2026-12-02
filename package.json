@@ -1,0 +1,6 @@
+{
+  "name": "antigravity-sillytavern",
+  "private": true,
+  "scripts": { "setup": "node setup.mjs" },
+  "engines": { "node": ">=22" }
+}
