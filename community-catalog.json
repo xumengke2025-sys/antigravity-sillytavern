@@ -74,6 +74,26 @@
       "name": "MANGO Kimi K2",
       "source": "presets/tisayai/mango-kimi-k2-848b61722628",
       "stars": 147
+    },
+    {
+      "name": "Gemini 2.5 NSFW Long prose",
+      "source": "presets/hanabear/gemini-2-5-prompt-pro-exp-flash-b50306b41ffa",
+      "stars": 4180
+    },
+    {
+      "name": "Gemini 2.5 Simple prose NSFW",
+      "source": "presets/hanabear/gemini-2-5-2-0-simple-prose-nsfw-23a588eeb457",
+      "stars": 1687
+    },
+    {
+      "name": "Gemini 3.0 NSFW Long prose",
+      "source": "presets/hanabear/gemini-3-0-nsfw-long-prose-a2e7335c5b4b",
+      "stars": 1187
+    },
+    {
+      "name": "Gemini JB",
+      "source": "presets/sillykiro/gemini-jb-dumped-the-jb-spicy-prompts-77e13f71e3e1",
+      "stars": 684
     }
   ]
 }

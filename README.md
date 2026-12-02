@@ -42,4 +42,4 @@ npm.cmd run setup
 
 同一安装目录中的 `state/data/default-user/` 保存角色、聊天、群聊、世界书、预设和设置。安装和更新只补充缺失的随包资料，已存在的同名资料保留。更换电脑或安装目录前，退出酒馆并备份整个 `state/`。GitHub 仓库只包含程序与发行素材。此前个人下载的社区卡保存在各自本机。
 
-默认从 Chub 下载 8 张社区角色卡和 6 套社区预设。角色使用原作者 PNG；ACP 预设按原文提取主提示和后置指令，模型及采样参数由 ACP 管理。首次安装会优先选择已成功下载的社区卡。项目附带的额外原创书架改为可选，使用 npm.cmd run setup -- --examples 可安装。单件收藏数和作者来源见 [社区清单](社区清单.md)。如网络中断，运行 npm.cmd run community 补齐。[使用与兼容性](使用与兼容性.md) · [上游 SillyTavern](https://github.com/SillyTavern/SillyTavern/tree/82b64a45c34facbc98ff4b9f33c067d3ccab6a17) · [许可证](LICENSE)
+默认从 Chub 下载 8 张社区角色卡和 10 套社区预设（含 4 套 Gemini 专项）。角色使用原作者 PNG；ACP 预设按原文提取主提示和后置指令，模型及采样参数由 ACP 管理。首次安装会优先选择已成功下载的社区卡。项目附带的额外原创书架改为可选，使用 npm.cmd run setup -- --examples 可安装。单件收藏数和作者来源见 [社区清单](社区清单.md)。如网络中断，运行 npm.cmd run community 补齐。[使用与兼容性](使用与兼容性.md) · [上游 SillyTavern](https://github.com/SillyTavern/SillyTavern/tree/82b64a45c34facbc98ff4b9f33c067d3ccab6a17) · [许可证](LICENSE)
