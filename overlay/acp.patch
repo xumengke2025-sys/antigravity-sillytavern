@@ -1,0 +1,12 @@
+diff --git a/src/server-main.js b/src/server-main.js
+--- a/src/server-main.js
++++ b/src/server-main.js
+@@ -249,6 +249,8 @@ app.use('/api/users', usersPublicRouter);
+ 
+ // Everything below this line requires authentication
+ app.use(requireLoginMiddleware);
++const { acpRoute } = await import('../../plugin/acp.mjs');
++app.post('/api/night-watch/story-turn', acpRoute);
+ app.post('/api/ping', (request, response) => {
+     if (request.query.extend && request.session) {
+         request.session.touch = Date.now();

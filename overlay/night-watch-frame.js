@@ -2,10 +2,6 @@
 // Generation, account credentials, uploads and chat persistence stay with their respective apps.
 (()=>{
     if(parent===window)return;
-    const frameStyles=document.createElement('link');
-    frameStyles.rel='stylesheet';
-    frameStyles.href='/night-watch-frame.css';
-    document.head.appendChild(frameStyles);
     history.replaceState(null,'','/night-watch-frame');
     const send=(type,extra={})=>parent.postMessage({type:'night-watch-frame',state:type,...extra},'*');
     const ready=setInterval(()=>{

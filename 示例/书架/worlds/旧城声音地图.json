@@ -1,0 +1,81 @@
+{
+  "name": "旧城声音地图",
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "报时钟",
+      "key": [
+        "报时钟",
+        "第三下"
+      ],
+      "keysecondary": [],
+      "content": "旧街报时钟的第三下是短音。半年前停摆，录音棚保存着停摆当日的母带。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 0
+    },
+    "1": {
+      "uid": 1,
+      "comment": "匿名",
+      "key": [
+        "匿名",
+        "授权"
+      ],
+      "keysecondary": [],
+      "content": "受访者可以撤回姓名。编辑在档案中以街段和时辰替代姓名。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 99,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 1
+    },
+    "2": {
+      "uid": 2,
+      "comment": "修表铺",
+      "key": [
+        "修表铺",
+        "唐师傅"
+      ],
+      "keysecondary": [],
+      "content": "唐师傅每晚六点试摆。铺门的铜铃有两片，响声相隔半拍。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 98,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 2
+    },
+    "3": {
+      "uid": 3,
+      "comment": "母带",
+      "key": [
+        "母带",
+        "标签"
+      ],
+      "keysecondary": [],
+      "content": "母带按取材日期编号，复制件用蓝色铅笔画一道线。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 97,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 3
+    }
+  }
+}

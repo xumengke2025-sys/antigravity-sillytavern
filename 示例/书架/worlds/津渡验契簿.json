@@ -1,0 +1,81 @@
+{
+  "name": "津渡验契簿",
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "验契",
+      "key": [
+        "验契",
+        "印泥"
+      ],
+      "keysecondary": [],
+      "content": "津渡的活印左下缺角。雨天印泥泛灰，晴天偏朱；仅凭颜色不能定伪。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 0
+    },
+    "1": {
+      "uid": 1,
+      "comment": "尾票",
+      "key": [
+        "尾票",
+        "齿口"
+      ],
+      "keysecondary": [],
+      "content": "船夫留尾票，渡客留票身。两边齿口可以合验，同日印号未必相同。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 99,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 1
+    },
+    "2": {
+      "uid": 2,
+      "comment": "夜渡",
+      "key": [
+        "夜渡",
+        "末班"
+      ],
+      "keysecondary": [],
+      "content": "暮鼓后只渡产妇、急信和迎灵船。急信过渡须两名邻铺落款。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 98,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 2
+    },
+    "3": {
+      "uid": 3,
+      "comment": "旧同僚",
+      "key": [
+        "旧同僚",
+        "严七"
+      ],
+      "keysecondary": [],
+      "content": "严七左手残，签押落笔总由右上向下。他上月已调离水驿。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 97,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 3
+    }
+  }
+}

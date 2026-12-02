@@ -34,21 +34,28 @@ if (spawnSync('git',['rev-parse','--verify','HEAD'],{cwd:upstream,stdio:'ignore'
     git(['checkout','--detach',commit]);
 }
 if (git(['rev-parse','HEAD']) !== commit) throw Error('上游版本与本插件不匹配。');
-const patch = path.join(overlay,'embed.patch');
-if (spawnSync('git',['apply','--reverse','--check',patch],{cwd:upstream,stdio:'ignore'}).status !== 0) {
-    git(['apply','--check',patch]);
-    git(['apply',patch]);
+for (const patchName of ['embed.patch','acp.patch']) {
+    const patch = path.join(overlay,patchName);
+    if (spawnSync('git',['apply','--reverse','--check',patch],{cwd:upstream,stdio:'ignore'}).status !== 0) {
+        git(['apply','--check',patch]);
+        git(['apply',patch]);
+    }
 }
-for (const file of ['night-watch-frame.css','night-watch-frame.js']) {
+for (const file of ['night-watch-frame.css','night-watch-frame.js','night-watch-acp.js','canal-night.jpg']) {
     fs.copyFileSync(path.join(overlay,file),path.join(upstream,'public',file));
 }
 const marker = path.join(upstream,'public','antigravity-installation.txt');
 if (!fs.existsSync(marker)) fs.writeFileSync(marker,randomUUID(),{flag:'wx'});
-for (const dir of [upstream,plugin]) run(process.execPath,[npm,'ci','--omit=dev','--no-fund','--no-audit'],dir);
+if (!process.argv.includes('--refresh')) for (const dir of [upstream,plugin]) run(process.execPath,[npm,'ci','--omit=dev','--no-fund','--no-audit'],dir);
 run(process.execPath,['build.mjs'],plugin);
 
 const state = path.join(root,'state');
 const user = path.join(state,'data','default-user');
+for (const dir of ['characters','worlds','sysprompt']) {
+    const folder = path.join(samples,'书架',dir);
+    for (const name of fs.readdirSync(folder)) seed(path.join(folder,name),path.join(user,dir,name));
+}
+seed(path.join(overlay,'canal-night.jpg'),path.join(user,'backgrounds','夜渡茶楼.jpg'));
 const card = '雾港值夜台.png';
 const book = '雾港航务志';
 const themeFile = '夜航 · 灯下手记.json';
@@ -65,7 +72,7 @@ if (!fs.existsSync(settingsFile)) {
     settings.power_user.theme=theme.name;
     settings.active_character=card;
     settings.firstRun=false;
-    settings.background={...settings.background,name:'tavern day.jpg',url:'url("backgrounds/tavern%20day.jpg")'};
+    settings.background={...settings.background,name:'夜渡茶楼.jpg',url:'url("backgrounds/'+encodeURIComponent('夜渡茶楼.jpg')+'")'};
     fs.writeFileSync(settingsFile,JSON.stringify(settings,null,2),{flag:'wx'});
 }
 const choice = path.join(state,'last-choice.json');

@@ -36,7 +36,7 @@ async function boot() {
             for (const dir of [tmp, logDir]) fs.mkdirSync(dir,{recursive:true});
             const log = fs.openSync(path.join(logDir, 'sillytavern.log'), 'a');
             const env = { TEMP:tmp, TMP:tmp, TMPDIR:tmp, NODE_ENV:'production' };
-            for (const key of ['SystemRoot','WINDIR','COMSPEC','PATH','PATHEXT','USERPROFILE','APPDATA','LOCALAPPDATA','ProgramFiles','ProgramFiles(x86)','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS']) {
+            for (const key of ['SystemRoot','WINDIR','COMSPEC','PATH','PATHEXT','USERPROFILE','APPDATA','LOCALAPPDATA','ProgramFiles','ProgramFiles(x86)','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','HTTP_PROXY','HTTPS_PROXY','NO_PROXY','ALL_PROXY']) {
                 if (process.env[key]) env[key] = process.env[key];
             }
             let child;

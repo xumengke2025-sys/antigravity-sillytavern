@@ -1,0 +1,81 @@
+{
+  "name": "县志勘误录",
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "哑桥",
+      "key": [
+        "哑桥",
+        "长安桥"
+      ],
+      "keysecondary": [],
+      "content": "渡工把桥叫哑桥。桥洞收音，岸上反倒听不清船上的呼喊。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 0
+    },
+    "1": {
+      "uid": 1,
+      "comment": "常安",
+      "key": [
+        "常安",
+        "地契"
+      ],
+      "keysecondary": [],
+      "content": "旧契写常安，旁注辛卯修。辛卯年有两次增补，墨色不同。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 99,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 1
+    },
+    "2": {
+      "uid": 2,
+      "comment": "访册",
+      "key": [
+        "访册",
+        "亲见"
+      ],
+      "keysecondary": [],
+      "content": "访册记说话人的身份和访谈时间，彼此矛盾的口述均可保留。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 98,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 2
+    },
+    "3": {
+      "uid": 3,
+      "comment": "碑拓",
+      "key": [
+        "碑拓",
+        "残碑"
+      ],
+      "keysecondary": [],
+      "content": "残碑顶端缺一横。拓片仅保留现存笔画，不能替缺文作证。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 97,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 3
+    }
+  }
+}

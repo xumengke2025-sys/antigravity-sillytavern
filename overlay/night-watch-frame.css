@@ -10,3 +10,14 @@
         right: 0;
     }
 }
+#acp-controls {display:flex;align-items:center;gap:.5em;flex-wrap:wrap;padding:.25em .5em;font-size:.85em;}
+#acp-controls select,#acp-controls button {width:auto;color:inherit;background:var(--SmartThemeBlurTintColor);border:1px solid var(--SmartThemeBorderColor);border-radius:5px;padding:.25em .55em;}
+#acp-controls [role=status] {flex:1;min-width:8em;}
+#send_form.acp-chat #send_but {display:none!important;}
+
+#bg1[style*="tavern%20day"],#bg1[style*="tavern day"]{background-image:url("/canal-night.jpg")!important}
+#acp-controls {background:#182c3ce8;border-top:1px solid #657e84;color:#f1e9da;padding:.45em .65em;}
+#acp-controls select,#acp-controls button{background:#203447;color:#f2ecdd;border-color:#526876;max-width:100%}
+#acp-controls button:first-of-type{color:#172634;background:#e6c797}
+#acp-controls :focus-visible{outline:2px solid #f2cf94}
+@media(max-width:560px){#acp-controls{gap:.3em}#acp-controls select{max-width:13em}}

@@ -1,0 +1,81 @@
+{
+  "name": "南曲班行规",
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "水磨腔",
+      "key": [
+        "水磨腔",
+        "换气"
+      ],
+      "keysecondary": [],
+      "content": "本班讲究让字头落稳再转腔，笛师在下句前给气口。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 100,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 0
+    },
+    "1": {
+      "uid": 1,
+      "comment": "封箱",
+      "key": [
+        "封箱",
+        "旧本"
+      ],
+      "keysecondary": [],
+      "content": "旧本封底有半枚圆印，封箱夜另半枚随戏箱失踪。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 99,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 1
+    },
+    "2": {
+      "uid": 2,
+      "comment": "戏单",
+      "key": [
+        "戏单",
+        "台口"
+      ],
+      "keysecondary": [],
+      "content": "临时换戏只改门口小戏单，大戏单要留档。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 98,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 2
+    },
+    "3": {
+      "uid": 3,
+      "comment": "谱架",
+      "key": [
+        "谱架",
+        "红线"
+      ],
+      "keysecondary": [],
+      "content": "旧谱架底扎着一线红绳，原是有人在暗台上摸位置用的。",
+      "constant": false,
+      "selective": true,
+      "selectiveLogic": 0,
+      "order": 97,
+      "position": 0,
+      "disable": false,
+      "probability": 100,
+      "useProbability": false,
+      "displayIndex": 3
+    }
+  }
+}

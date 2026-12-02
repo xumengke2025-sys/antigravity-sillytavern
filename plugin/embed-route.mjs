@@ -24,7 +24,8 @@ export function mountFrame(req,res){
     res.setHeader('Content-Security-Policy',"frame-ancestors 'self' https://127.0.0.1:* https://localhost:* https://*.scf.usercontent.goog https://antigravity.google.com");
     res.removeHeader('X-Frame-Options');
     res.append('Set-Cookie',cookieName+'='+marker+'; Path=/; HttpOnly; Secure; SameSite=None; Partitioned');
+    const version = file => fs.statSync(path.join(process.cwd(),'public',file)).mtimeMs.toString(36);
     const html=fs.readFileSync(path.join(process.cwd(),'public','index.html'),'utf8')
-      .replace('</head>','<script src="/night-watch-frame.js" defer></script></head>');
+      .replace('</head>',`<link rel="stylesheet" href="/night-watch-frame.css?v=${version("night-watch-frame.css")}"><script src="/night-watch-frame.js?v=${version("night-watch-frame.js")}" defer></script><script type="module" src="/night-watch-acp.js?v=${version("night-watch-acp.js")}"></script></head>`);
     res.type('html').send(html);
 }

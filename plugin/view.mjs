@@ -1,5 +1,5 @@
 import {App} from '@modelcontextprotocol/ext-apps';
-const app=new App({name:'sillytavern-local',version:'1.0.0'},{});
+const app=new App({name:'sillytavern-local',version:'1.2.0'},{});
 const $=id=>document.getElementById(id);
 let catalog={characters:[],worlds:[]},selected='',card=null,bookEntries=[],bookId='',rev=0,bookRev=0;
 let saveChain=Promise.resolve();
@@ -106,6 +106,7 @@ let frameReady=false,pendingCard='',waitingForHandoff=false;
 function act(action,extras={}){$('chatFrame').contentWindow.postMessage({type:'night-watch-action',action,...extras},'http://127.0.0.1:18771');}
 window.addEventListener('message',e=>{
     if(e.origin!=='http://127.0.0.1:18771'||e.source!==$('chatFrame').contentWindow||e.data?.type!=='night-watch-frame')return;
+    if(e.data.state==='reload'){hasFrame=false;frameReady=false;void showChat();void refresh(selected);return;}
     if(e.data.state==='ready'){frameReady=true;if(pendingCard){act('select',{id:pendingCard});pendingCard='';}}
     if(e.data.state==='error'){waitingForHandoff=false;$('frameHint').hidden=false;$('frameHint').textContent=e.data.message;}
     if(e.data.state==='handoff' && waitingForHandoff){waitingForHandoff=false;$('transferText').textContent=e.data.payload;$('transfer').showModal();}
@@ -121,6 +122,8 @@ $('confirmTransfer').onclick=handle(async()=>{
         $('transfer').close();$('transferText').textContent='';
     }catch(error){b.textContent='发送失败，点击重试';}finally{b.disabled=false;}
 });
+$('helpTab').onclick=()=>$('playGuide').showModal();
+$('closeGuide').onclick=()=>$('playGuide').close();
 $('chatTab').onclick=handle(showChat);$('shelfTab').onclick=()=>{$('chatRoom').hidden=true;$('shelf').hidden=false;$('shelfTab').setAttribute('aria-pressed','true');$('chatTab').setAttribute('aria-pressed','false');};
 $('openTab').onclick=handle(async()=>{if(app.getHostCapabilities()?.openLinks)await app.openLink({url:'http://127.0.0.1:18771/'});else{$('frameHint').hidden=false;$('frameHint').textContent='请在反重力中按 Ctrl+T，打开 http://127.0.0.1:18771。';}});
 app.ontoolresult=()=>{};
