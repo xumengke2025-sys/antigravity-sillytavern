@@ -51,7 +51,7 @@ run(process.execPath,['build.mjs'],plugin);
 
 const state = path.join(root,'state');
 const user = path.join(state,'data','default-user');
-for (const dir of ['characters','worlds','sysprompt']) {
+if (process.argv.includes('--examples')) for (const dir of ['characters','worlds','sysprompt']) {
     const folder = path.join(samples,'书架',dir);
     for (const name of fs.readdirSync(folder)) seed(path.join(folder,name),path.join(user,dir,name));
 }
@@ -62,6 +62,12 @@ const themeFile = '夜航 · 灯下手记.json';
 seed(path.join(samples,card),path.join(user,'characters',card));
 seed(path.join(samples,book+'.json'),path.join(user,'worlds',book+'.json'));
 seed(path.join(samples,themeFile),path.join(user,'themes',themeFile));
+if (!process.argv.includes('--refresh')) {
+    const result=spawnSync(process.execPath,[path.join(root,'community.mjs')],{cwd:root,stdio:'inherit'});
+    if(result.status!==0) console.warn('部分社区资料尚未就绪，运行 npm.cmd run community 可重试。');
+}
+const catalog=JSON.parse(fs.readFileSync(path.join(root,'community-catalog.json'),'utf8'));
+const popularCard=catalog.characters.map(item=>item.name+'.png').find(file=>fs.existsSync(path.join(user,'characters',file)));
 const settingsFile = path.join(user,'settings.json');
 if (!fs.existsSync(settingsFile)) {
     const settings = JSON.parse(fs.readFileSync(path.join(upstream,'default','content','settings.json'),'utf8'));
@@ -70,13 +76,13 @@ if (!fs.existsSync(settingsFile)) {
         if (Object.hasOwn(settings.power_user,key)) settings.power_user[key]=value;
     }
     settings.power_user.theme=theme.name;
-    settings.active_character=card;
+    settings.active_character=popularCard || card;
     settings.firstRun=false;
     settings.background={...settings.background,name:'夜渡茶楼.jpg',url:'url("backgrounds/'+encodeURIComponent('夜渡茶楼.jpg')+'")'};
     fs.writeFileSync(settingsFile,JSON.stringify(settings,null,2),{flag:'wx'});
 }
 const choice = path.join(state,'last-choice.json');
-if (!fs.existsSync(choice)) fs.writeFileSync(choice,JSON.stringify({card,book,ids:['0']}),{flag:'wx'});
+if (!fs.existsSync(choice)) fs.writeFileSync(choice,JSON.stringify(popularCard?{card:popularCard,book:'',ids:[]}:{card,book,ids:['0']}),{flag:'wx'});
 if (!process.argv.includes('--prepare-only')) {
     const dest = path.join(os.homedir(),'.gemini','config','plugins','sillytavern-local');
     fs.mkdirSync(path.join(dest,'assets'),{recursive:true});

@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-02",
+  "platform": "Chub",
+  "metric": "starCount",
+  "characters": [
+    {
+      "name": "无职转生RPG + 世界书",
+      "source": "AlRe/mushoku-tensei-rpg-lorebook-b6e8e6bcefba",
+      "stars": 2877
+    },
+    {
+      "name": "异世界大冒险",
+      "source": "naughty_ease_762/yi-shi-jie-da-mou-xian-c9388606b542",
+      "stars": 357
+    },
+    {
+      "name": "满穗",
+      "source": "naughty_ease_762/man-sui-15dc9e0e9137",
+      "stars": 239
+    },
+    {
+      "name": "托尼托尼·乔巴",
+      "source": "mirajane/tuo-ni-tuo-ni-qiao-ba-ab4caa8c",
+      "stars": 180
+    },
+    {
+      "name": "中国式家长v2",
+      "source": "possible_yellow_2130/zhong-guo-shi-jia-chang-v2-ce5d39f33a9c",
+      "stars": 169
+    },
+    {
+      "name": "哥伦比娜",
+      "source": "unwritten_floor_36003/ge-lun-bi-nuo-fa8c3b2fa158",
+      "stars": 142
+    },
+    {
+      "name": "丰川祥子",
+      "source": "DSRT/togawa-sakiko-feng-chuan-xiang-zi-b9b4d5c4b02b",
+      "stars": 135
+    },
+    {
+      "name": "黍",
+      "source": "czf1110/shu-dfc76869d478",
+      "stars": 130
+    }
+  ],
+  "presets": [
+    {
+      "name": "Qwen3 235B A22B",
+      "source": "presets/moxiemadness39/qwen3-235b-a22b-a021951e9bc4",
+      "stars": 464
+    },
+    {
+      "name": "MiniMax M2 Free",
+      "source": "presets/bonkscratchy/minimax-minimax-m2-free-4c4f985e6fae",
+      "stars": 408
+    },
+    {
+      "name": "DeepSeek V3 0324 中文角色卡",
+      "source": "presets/indolent_record_1738/deepseek-v3-0324-video-version-chinese-indolent-record-1738-s-fork-d6262846f175",
+      "stars": 397
+    },
+    {
+      "name": "MANGO FREE",
+      "source": "presets/tisayai/mango-free-7919d5e7a4fc",
+      "stars": 393
+    },
+    {
+      "name": "MiniMax M3 OR",
+      "source": "presets/antique_heavy_78829/minimax-m3-or-a4318f39177b",
+      "stars": 151
+    },
+    {
+      "name": "MANGO Kimi K2",
+      "source": "presets/tisayai/mango-kimi-k2-848b61722628",
+      "stars": 147
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import communityCatalog from '../community-catalog.json';
+const popularity=new Map(communityCatalog.characters.map(c=>[c.name+'.png',c.stars]));
 import {App} from '@modelcontextprotocol/ext-apps';
 const app=new App({name:'sillytavern-local',version:'1.2.0'},{});
 const $=id=>document.getElementById(id);
@@ -16,6 +18,7 @@ async function call(name,args={}) {
 }
 function drawCards(){
     const items=catalog.characters.filter(c=>c.name.toLowerCase().includes($('search').value.toLowerCase()));
+    items.sort((a,b)=>(popularity.get(b.id)||0)-(popularity.get(a.id)||0));
     $('cards').replaceChildren(...items.map(c=>{
         const b=document.createElement('button');b.textContent=c.name;b.className=c.id===selected?'active':'';
         b.onclick=handle(async()=>{await selectCard(c.id);remember();});return b;

@@ -1,6 +1,6 @@
 {
   "name": "antigravity-sillytavern",
   "private": true,
-  "scripts": { "setup": "node setup.mjs", "refresh": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File update.ps1 -LocalOnly", "update": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File update.ps1" },
+  "scripts": { "community": "node community.mjs", "setup": "node setup.mjs", "refresh": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File update.ps1 -LocalOnly", "update": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File update.ps1" },
   "engines": { "node": ">=22" }
 }
