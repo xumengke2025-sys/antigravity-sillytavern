@@ -46,6 +46,20 @@
   ],
   "presets": [
     {
+      "name": "NeoConker626 Gemini 4 Hydrogen",
+      "source": "presets/NeoConker626/neoconker626-s-gemini-4-hydrogen-preset-9e29bb5b8b75",
+      "stars": 41,
+      "lastActivity": "2026-11-21",
+      "upstreamModel": "google/gemini-4-argon"
+    },
+    {
+      "name": "Gemini 4 Hydrogen (OR)",
+      "source": "presets/antique_heavy_78829/gemini-4-hydrogen-or-fc03d606cfdb",
+      "stars": 37,
+      "lastActivity": "2026-11-22",
+      "upstreamModel": "google/gemini-4-hydrogen"
+    },
+    {
       "name": "Qwen3 235B A22B",
       "source": "presets/moxiemadness39/qwen3-235b-a22b-a021951e9bc4",
       "stars": 464
