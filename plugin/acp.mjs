@@ -58,7 +58,7 @@ export async function storyTurn(story, signal, modelId = '') {
         const session = await request('session/new',{cwd:workspace,mcpServers:[]});
         sessionId = session.sessionId;
         const models = session.models ?? {currentModelId:'',availableModels:[]};
-        if (story === null) return models;
+        if (story === null) return {...models,configOptions:session.configOptions ?? []};
         if (modelId && !models.availableModels.some(m=>m.modelId===modelId)) throw Error('所选模型已不可用，请刷新模型列表后重新选择。');
         if (modelId && modelId !== models.currentModelId) await request('session/set_model',{sessionId,modelId});
         const used = modelId || models.currentModelId;

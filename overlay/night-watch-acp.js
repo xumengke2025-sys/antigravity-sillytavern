@@ -17,36 +17,67 @@ reload.onclick=()=>{
     if(busy || input.value.trim()){status.textContent='请先发送或清空草稿，待本轮回复后刷新。';return;}
     parent.postMessage({type:'night-watch-frame',state:'reload'},'*');
 };
-let listing=false, listed=false;
+const depth=document.createElement('select');
+depth.setAttribute('aria-label','思考深度');
+models.after(depth);
+const inventoryStatus=document.createElement('small');
+depth.after(inventoryStatus);
+const retry=document.createElement('button');
+retry.type='button';retry.textContent='重试模型列表';retry.hidden=true;
+inventoryStatus.after(retry);
+let groups=[], listing=false;
+const depthNames={low:'低',medium:'中',high:'高',xhigh:'超高',max:'最高'};
+function selectedId(){
+    return models.value ? depth.value : '';
+}
+function showDepth(preferred){
+    const variants=groups.find(g=>g.name===models.value)?.variants || [];
+    depth.replaceChildren();
+    for(const v of variants)depth.add(new Option(v.level?'思考深度 · '+(depthNames[v.level.toLowerCase()]||v.level):'模型默认深度',v.modelId));
+    if(!variants.length)depth.add(new Option('跟随 ACP 深度',''));
+    if(variants.some(v=>v.modelId===preferred))depth.value=preferred;
+    depth.disabled=variants.length<2;
+}
 async function listModels(){
     if(listing)return;
-    listing=true;
-    try {
-        const api=window.SillyTavern?.getContext?.();
-        if(!api) return;
-        const r=await fetch('/api/night-watch/story-turn?models=1',{method:'POST',headers:api.getRequestHeaders(),body:'{}'});
+    listing=true;retry.hidden=true;inventoryStatus.textContent='正在读取 ACP 模型…';
+    try{
+        const api=context();
+        const r=await fetch('/api/night-watch/story-turn?models=1',{method:'POST',headers:api.getRequestHeaders(),body:'{}',signal:AbortSignal.timeout(45000)});
+        if(r.status===403)throw Error('酒馆会话尚未就绪，请重试');
         const data=await r.json();
-        if(!r.ok)throw Error(data.error || '无法读取模型');
-        const saved=localStorage.getItem('night-watch-model') || '';
-        models.replaceChildren(new Option('跟随 ACP 默认',''));
-        for(const m of data.availableModels) models.add(new Option(m.name,m.modelId));
-        if(saved && !data.availableModels.some(m=>m.modelId===saved)) {
-            models.add(new Option('已失效 · 请重新选择',saved)); status.textContent='原模型已不可用。';
+        if(!r.ok||!data.availableModels?.length)throw Error(data.error||'ACP 没有返回模型');
+        groups=[];
+        const families=data.configOptions?.find(o=>o.category==='model')?.options||[];
+        for(const variant of data.availableModels){
+            const match=variant.name.match(/^(.+) \((Low|Medium|High|XHigh|Max)\)$/i);
+            const family=families.find(o=>o.value===variant.modelId || (match && variant.modelId===o.value+'-'+match[2].toLowerCase()));
+            const name=family?.name||match?.[1]||variant.name;
+            let group=groups.find(g=>g.name===name);
+            if(!group){group={name,variants:[]};groups.push(group);}
+            group.variants.push({...variant,level:match?.[2]||''});
         }
-        models.value=saved; listed=true;
-    }catch(e){status.textContent=e.message+'，点模型框重试。';}
+        models.replaceChildren(new Option('跟随 ACP 默认',''));
+        for(const g of groups)models.add(new Option(g.name,g.name));
+        const saved=localStorage.getItem('night-watch-model');
+        const group=groups.find(g=>g.variants.some(v=>v.modelId===saved));
+        models.value=group?.name||'';showDepth(saved);
+        inventoryStatus.textContent=saved&&!group?'原模型已不可用，请重新选择。':'';
+        if(saved&&!group)localStorage.removeItem('night-watch-model');
+        models.disabled=false;
+    }catch(e){inventoryStatus.textContent=e.message;retry.hidden=false;}
     finally{listing=false;}
 }
-models.add(new Option('跟随 ACP 默认',''));
-models.onfocus=()=>{if(!listed)void listModels();};
-models.onchange=()=>localStorage.setItem('night-watch-model',models.value);
-const loadTimer=setInterval(()=>{if(window.SillyTavern?.getContext?.() && !document.querySelector('#preloader')){clearInterval(loadTimer);void listModels();}},500);
-
+models.add(new Option('跟随 ACP 默认',''));models.disabled=true;showDepth('');
+models.onchange=()=>{showDepth();localStorage.setItem('night-watch-model',selectedId());};
+depth.onchange=()=>localStorage.setItem('night-watch-model',selectedId());
+retry.onclick=listModels;
+const loadTimer=setInterval(()=>{if(window.SillyTavern?.getContext?.()?.getRequestHeaders?.()?.['X-CSRF-Token']){clearInterval(loadTimer);void listModels();}},250);
 mode.value = localStorage.getItem('night-watch-mode') === 'native' ? 'native' : 'acp';
 let busy = false;
 function refresh() {
     form.classList.toggle('acp-chat',mode.value === 'acp');
-    models.hidden = mode.value !== 'acp';models.disabled=reload.disabled=busy;
+    models.hidden = mode.value !== 'acp';depth.hidden=inventoryStatus.hidden=models.hidden;reload.disabled=busy;
     button.hidden = mode.value !== 'acp';
     button.disabled = mode.disabled = busy;
     input.placeholder = mode.value === 'acp' ? '给角色发消息…' : input.getAttribute('no_connection_text');
@@ -61,6 +92,7 @@ async function send() {
     const current = () => {const now=context();return now.chatId===chatId && now.characters[now.characterId]?.avatar===avatar && !now.groupId;};
     const draft = input.value.trim();
     if (!draft && !ctx.chat.at(-1)?.is_user) {input.focus();return;}
+    const turnModel=localStorage.getItem('night-watch-model')||'';
     busy = true;refresh();status.textContent='等待反重力回复…';
     try {
         const {sendMessageAsUser}=await import('/script.js');
@@ -87,7 +119,7 @@ async function send() {
                 收尾要求: ctx.substituteParams(preset.post_history || ''),
             };
         }
-        const response = await fetch('/api/night-watch/story-turn',{method:'POST',headers:{...ctx.getRequestHeaders(),'X-Tavern-Model':localStorage.getItem('night-watch-model')||''},body:JSON.stringify(story)});
+        const response = await fetch('/api/night-watch/story-turn',{method:'POST',headers:{...ctx.getRequestHeaders(),'X-Tavern-Model':turnModel},body:JSON.stringify(story)});
         const result = await response.json();
         if (!response.ok) throw Error(result.error||'本轮发送失败。');
         if (!current() || context().chat.at(-1)!==last) throw Error('聊天记录已改变，本轮回复已取消。');
