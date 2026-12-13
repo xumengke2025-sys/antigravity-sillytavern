@@ -18,7 +18,15 @@
                 await api.getCharacters();
                 const i=api.characters.findIndex(c=>c.avatar===e.data.id);
                 if(i<0)throw Error('角色库中没有这张卡。');
-                await api.selectCharacterById(i,{switchMenu:false});send('selected');return;
+                const resume=JSON.parse(sessionStorage.getItem('night-watch-resume')||'null');
+                sessionStorage.removeItem('night-watch-resume');
+                await api.selectCharacterById(i,{switchMenu:false});
+                const now=window.SillyTavern.getContext();
+                if(resume?.avatar===e.data.id && Date.now()-resume.time<90000 && !now.groupId &&
+                    now.characters[now.characterId]?.avatar===resume.avatar && now.chatId!==resume.id){
+                    await api.openCharacterChat(resume.id);
+                }
+                send('selected');return;
             }
             if(e.data.action!=='handoff')return;
             const fields=ctx.getCharacterCardFields();

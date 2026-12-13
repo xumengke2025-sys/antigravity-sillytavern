@@ -18,6 +18,8 @@
 #bg1[style*="tavern%20day"],#bg1[style*="tavern day"]{background-image:url("/canal-night.jpg")!important}
 #acp-controls {background:#182c3ce8;border-top:1px solid #657e84;color:#f1e9da;padding:.45em .65em;}
 #acp-controls select,#acp-controls button{background:#203447;color:#f2ecdd;border-color:#526876;max-width:100%}
-#acp-controls button:first-of-type{color:#172634;background:#e6c797}
+#acp-controls button:nth-last-of-type(2){color:#172634;background:#e6c797}
+#acp-controls :is(small,[role=status]):empty{display:none}
+#acp-controls :is(small,[role=status]){overflow-wrap:anywhere}
 #acp-controls :focus-visible{outline:2px solid #f2cf94}
 @media(max-width:560px){#acp-controls{gap:.3em}#acp-controls select{max-width:13em}}

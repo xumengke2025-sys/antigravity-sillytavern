@@ -110,7 +110,10 @@ let frameReady=false,pendingCard='',waitingForHandoff=false;
 function act(action,extras={}){$('chatFrame').contentWindow.postMessage({type:'night-watch-action',action,...extras},'http://127.0.0.1:18771');}
 window.addEventListener('message',e=>{
     if(e.origin!=='http://127.0.0.1:18771'||e.source!==$('chatFrame').contentWindow||e.data?.type!=='night-watch-frame')return;
-    if(e.data.state==='reload'){hasFrame=false;frameReady=false;void showChat();void refresh(selected);return;}
+    if(e.data.state==='reload'){
+        pendingCard=typeof e.data.avatar==='string'?e.data.avatar:'';
+        hasFrame=false;frameReady=false;void showChat();void refresh(pendingCard||selected);return;
+    }
     if(e.data.state==='ready'){frameReady=true;if(pendingCard){act('select',{id:pendingCard});pendingCard='';}}
     if(e.data.state==='error'){waitingForHandoff=false;$('frameHint').hidden=false;$('frameHint').textContent=e.data.message;}
     if(e.data.state==='handoff' && waitingForHandoff){waitingForHandoff=false;$('transferText').textContent=e.data.payload;$('transfer').showModal();}

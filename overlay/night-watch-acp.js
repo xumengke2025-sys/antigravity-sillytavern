@@ -15,7 +15,10 @@ reload.type='button';reload.textContent='刷新酒馆';
 toolbar.append(reload);
 reload.onclick=()=>{
     if(busy || input.value.trim()){status.textContent='请先发送或清空草稿，待本轮回复后刷新。';return;}
-    parent.postMessage({type:'night-watch-frame',state:'reload'},'*');
+    const ctx=context();
+    const avatar=ctx.groupId ? '' : ctx.characters[ctx.characterId]?.avatar;
+    if(avatar && ctx.chatId)sessionStorage.setItem('night-watch-resume',JSON.stringify({avatar,id:ctx.chatId,time:Date.now()}));
+    parent.postMessage({type:'night-watch-frame',state:'reload',avatar},'*');
 };
 const depth=document.createElement('select');
 depth.setAttribute('aria-label','思考深度');
@@ -40,7 +43,7 @@ function showDepth(preferred){
 }
 async function listModels(){
     if(listing)return;
-    listing=true;retry.hidden=true;inventoryStatus.textContent='正在读取 ACP 模型…';
+    listing=true;retry.disabled=models.disabled=depth.disabled=true;inventoryStatus.textContent='正在读取 ACP 模型…';
     try{
         const api=context();
         const r=await fetch('/api/night-watch/story-turn?models=1',{method:'POST',headers:api.getRequestHeaders(),body:'{}',signal:AbortSignal.timeout(45000)});
@@ -63,13 +66,24 @@ async function listModels(){
         const group=groups.find(g=>g.variants.some(v=>v.modelId===saved));
         models.value=group?.name||'';showDepth(saved);
         inventoryStatus.textContent=saved&&!group?'原模型已不可用，请重新选择。':'';
-        if(saved&&!group)localStorage.removeItem('night-watch-model');
+        if(saved&&!group){
+            models.add(new Option('请重新选择模型','__missing__',false,true));
+            models.selectedOptions[0].disabled=true;
+        }
+        retry.textContent='刷新模型';
         models.disabled=false;
-    }catch(e){inventoryStatus.textContent=e.message;retry.hidden=false;}
-    finally{listing=false;}
+    }catch(e){
+        inventoryStatus.textContent=e.message;retry.textContent='重试模型列表';
+        models.disabled=!groups.length;showDepth(localStorage.getItem('night-watch-model'));
+    }
+    finally{listing=false;refresh();}
 }
 models.add(new Option('跟随 ACP 默认',''));models.disabled=true;showDepth('');
-models.onchange=()=>{showDepth();localStorage.setItem('night-watch-model',selectedId());};
+models.onchange=()=>{
+    models.querySelector('option[value="__missing__"]')?.remove();
+    inventoryStatus.textContent=status.textContent='';
+    showDepth();localStorage.setItem('night-watch-model',selectedId());
+};
 depth.onchange=()=>localStorage.setItem('night-watch-model',selectedId());
 retry.onclick=listModels;
 const loadTimer=setInterval(()=>{if(window.SillyTavern?.getContext?.()?.getRequestHeaders?.()?.['X-CSRF-Token']){clearInterval(loadTimer);void listModels();}},250);
@@ -79,6 +93,8 @@ function refresh() {
     form.classList.toggle('acp-chat',mode.value === 'acp');
     models.hidden = mode.value !== 'acp';depth.hidden=inventoryStatus.hidden=models.hidden;reload.disabled=busy;
     button.hidden = mode.value !== 'acp';
+    retry.hidden=models.hidden || !groups.length && !inventoryStatus.textContent;
+    retry.disabled=busy || listing;
     button.disabled = mode.disabled = busy;
     input.placeholder = mode.value === 'acp' ? '给角色发消息…' : input.getAttribute('no_connection_text');
 }
@@ -92,7 +108,10 @@ async function send() {
     const current = () => {const now=context();return now.chatId===chatId && now.characters[now.characterId]?.avatar===avatar && !now.groupId;};
     const draft = input.value.trim();
     if (!draft && !ctx.chat.at(-1)?.is_user) {input.focus();return;}
-    const turnModel=localStorage.getItem('night-watch-model')||'';
+    if(models.value==='__missing__' || (models.disabled && localStorage.getItem('night-watch-model'))){
+        status.textContent='请先刷新模型或重新选择。';return;
+    }
+    const turnModel=selectedId();
     busy = true;refresh();status.textContent='等待反重力回复…';
     try {
         const {sendMessageAsUser,Generate}=await import('/script.js');
