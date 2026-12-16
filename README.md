@@ -7,7 +7,7 @@
 ## Windows 安装
 
 1. 安装 Git、Node.js 22 或更高版本（含 npm）、支持 MCP Apps 的 Antigravity 桌面版。使用 ACP 还需要官方 Antigravity CLI。新终端中运行 `agy acp --help` 确认可用；第一次可运行 `agy` 完成官方登录。插件也识别默认安装位置 `%LOCALAPPDATA%\agy\bin\agy.exe`。[官方安装指南](https://antigravity.google/docs/getting-started/) · [ACP 使用说明](https://antigravity.google/docs/cli/acp/)
-2. 在准备长期保留的目录打开 PowerShell。私有仓库需要当前 GitHub 账号拥有读取权限。以下命令会下载固定版本的酒馆和锁文件指定的依赖。
+2. 在准备长期保留的目录打开 PowerShell。以下命令会下载固定版本的酒馆和锁文件指定的依赖。
 
 ```powershell
 git clone https://github.com/xumengke2025-sys/antigravity-sillytavern.git
